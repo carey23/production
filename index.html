@@ -49,19 +49,28 @@ button,select,input{font:inherit;color:inherit}
 nav.jump{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
 nav.jump a{padding:8px 14px;border:1px solid var(--rule);border-radius:999px;color:inherit;text-decoration:none;font-size:15px;min-height:40px;display:inline-flex;align-items:center}
 nav.jump a:hover{border-color:var(--ink)}
-nav.jump a.adm{border-color:var(--y);background:color-mix(in srgb,var(--y) 25%,transparent)}
+.hbar{display:flex;justify-content:flex-end;margin-bottom:6px}
+.admbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;background:var(--y);color:#16161a;border:2px solid #16161a;border-radius:6px;font-weight:700;font-size:15px;text-decoration:none}
+.admbtn:hover{background:#16161a;color:var(--y)}
+body.adm>:not(#admin):not(.bar):not(script):not(style):not(#toTop){display:none}
+body:not(.adm) #admin{display:none}
+#toTop{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:20;width:52px;height:52px;border-radius:50%;border:2px solid #16161a;background:var(--y);color:#16161a;font-size:13px;font-weight:700;line-height:1.05;cursor:pointer;box-shadow:0 3px 0 #16161a;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s;display:grid;place-items:center;padding:0}
+#toTop.show{opacity:1;transform:none;pointer-events:auto}
+#toTop:active{box-shadow:none;transform:translateY(3px)}
+#toTop svg{width:18px;height:18px;display:block;margin:0 auto 1px}
 </style>
 <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<header class="band" style="padding-bottom:12px">
+<header class="band" id="main" style="padding-bottom:12px;padding-top:16px">
  <div class="wrap">
+  <div class="hbar"><a class="admbtn" href="#admin">관리자 대시보드 <span aria-hidden="true">→</span></a></div>
   <div class="top">
    <div>
     <h1>제작단가표</h1>
-    <p>현행 시트의 소부·인쇄 단가에 구 단가표의 지대·제본·코팅 단가를 더했습니다. 비어 있거나 추정인 칸은 아래 관리자 대시보드에서 언제든 입력할 수 있고, 입력한 값은 이 페이지를 여는 모든 사람에게 바로 반영됩니다.</p>
+    <p>현행 시트의 소부·인쇄 단가에 구 단가표의 지대·제본·코팅 단가를 더했습니다. 비어 있거나 추정인 칸은 오른쪽 위 관리자 대시보드에서 언제든 입력할 수 있고, 입력한 값은 이 페이지를 여는 모든 사람에게 바로 반영됩니다.</p>
    </div>
    <div class="fill" id="fill"></div>
   </div>
-  <nav class="jump"><a href="#calc">권당 견적</a><a href="#bep">손익분기</a><a href="#paper">1. 용지대</a><a href="#print">2. 인쇄대·제본대</a><a href="#post">3. 후가공</a><a href="#old">구 단가표</a><a href="#admin" class="adm">관리자 대시보드</a><a href="#notes">가정·확신도</a></nav>
+  <nav class="jump"><a href="#calc">권당 견적</a><a href="#bep">손익분기</a><a href="#paper">1. 용지대</a><a href="#print">2. 인쇄대·제본대</a><a href="#post">3. 후가공</a><a href="#old">구 단가표</a><a href="#notes">가정·확신도</a></nav>
  </div>
 </header>
 
@@ -295,7 +304,11 @@ select,input[type=number],input[type=text]{width:100%;min-height:46px;font-size:
 </section>
 
 <style>
-.admband{background:var(--panel);border-top:6px solid var(--y)}
+.admband{background:var(--panel);border-top:6px solid var(--y);min-height:100vh}
+.abar{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);color:inherit;text-decoration:none;font-weight:600}
+.back:hover{background:var(--k);color:var(--bg)}
+.status a{color:inherit;font-weight:600}
 .status{font-size:14px;padding:8px 12px;border-radius:4px;background:var(--bg);border:1px solid var(--rule)}
 .status.ok{border-color:var(--y)}.status.bad{border-color:var(--m);color:var(--m)}
 .atabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 16px}
@@ -321,7 +334,8 @@ select,input[type=number],input[type=text]{width:100%;min-height:46px;font-size:
 </style>
 <section class="band admband" id="admin">
  <div class="wrap">
-  <div class="sech"><h2>관리자 대시보드</h2><div class="status" id="ast" role="status">저장소 연결 중…</div></div>
+  <div class="abar"><a class="back" href="#main"><span aria-hidden="true">←</span> 메인으로 돌아가기</a><div class="status" id="ast" role="status">저장소 연결 중…</div></div>
+  <div class="sech"><h2>관리자 대시보드</h2></div>
   <p class="ahelp">입력하고 칸을 벗어나면 저장됩니다. 칸을 비우면 기본값(구 단가표·추정)으로 돌아갑니다. 편집자·소유자만 저장할 수 있고, 모든 열람자에게 바로 반영됩니다.</p>
   <div class="atabs" role="tablist" id="atabs"></div>
   <div class="apane" id="apane"></div>
@@ -353,6 +367,7 @@ footer a{color:inherit}
 <footer class="band sec"><div class="wrap">원본: <a href="https://docs.google.com/spreadsheets/d/1-eyfm8FBYckaSFIBFiL8YK8S1EYDf4rBVYzrgnu-ry0/edit">Google 시트 ‘제작단가표’</a> (2026-12-04 기준) + 구 단가표 출력본 사진 (2026-12-07 반영). 국전 환산 비율: 한국생산기술연구원·한국보건사회연구원 인쇄기준요금 자료. 관리자 입력값은 이 페이지의 저장소에 보관되며 Google 시트에는 반영되지 않습니다.</div></footer>
 <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
+<button type="button" id="toTop" aria-label="맨 위로"><span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 11 L9 5 L15 11" fill="none" stroke="#16161a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>TOP</span></button>
 <script type="application/json" id="data">{"paper":[{"label":"80뉴플러스(백)","note":"4*6배변형 (188*245 이하)","rows":[{"size":"4*6배변형판","price":null,"unit":null},{"size":"4*6배판","price":null,"unit":null},{"size":"국배(변형)판","price":null,"unit":null},{"size":"크라운판","price":null,"unit":null},{"size":"4*6판","price":null,"unit":null},{"size":"신국판(변형)","price":null,"unit":null}]},{"label":"80M매트(백)","note":"4*6배변형 (188*235 이하)","rows":[{"size":"4*6배변형판","price":null,"unit":null},{"size":"4*6배판","price":null,"unit":null},{"size":"국배(변형)판","price":null,"unit":null},{"size":"크라운판","price":null,"unit":null},{"size":"4*6판","price":null,"unit":null},{"size":"신국판(변형)","price":null,"unit":null}]},{"label":"100뉴플러스(백) / 100M매트(백)","note":"","rows":[{"size":"4*6배(변형)판","price":null,"unit":null},{"size":"국배(변형)판","price":null,"unit":null},{"size":"크라운판","price":null,"unit":null},{"size":"4*6판","price":null,"unit":null},{"size":"신국판(변형)","price":null,"unit":null}]},{"label":"80모조(백)","note":"","rows":[{"size":"4*6배(변형)판","price":null,"unit":null},{"size":"국배(변형)판","price":null,"unit":null},{"size":"크라운판","price":null,"unit":null},{"size":"4*6판","price":null,"unit":null},{"size":"신국판(변형)","price":null,"unit":null}]},{"label":"100모조(백)","note":"","rows":[{"size":"4*6배(변형)판","price":null,"unit":null},{"size":"국배(변형)판","price":null,"unit":null},{"size":"크라운판","price":null,"unit":null},{"size":"4*6판","price":null,"unit":null},{"size":"신국판(변형)","price":null,"unit":null}]},{"label":"80클라우드 / 80마카롱(미)","note":"신국판변형 (150*213 이하)","rows":[{"size":"4*6배(변형)판","price":null,"unit":null},{"size":"국배(변형)판","price":null,"unit":null},{"size":"크라운판","price":null,"unit":null},{"size":"4*6판","price":null,"unit":null},{"size":"신국판","price":null,"unit":null},{"size":"신국판변형","price":null,"unit":null}]},{"label":"80S/W / (스노우화이트) / 80아트","note":"","rows":[{"size":"4*6배(변형)판","price":null,"unit":null},{"size":"국배(변형)판","price":null,"unit":null},{"size":"크라운판","price":null,"unit":null},{"size":"4*6판","price":null,"unit":null},{"size":"신국판(변형)","price":null,"unit":null}]},{"label":"100S/W / (스노우화이트) / 100아트","note":"","rows":[{"size":"4*6배(변형)판","price":null,"unit":null},{"size":"국배(변형)판","price":null,"unit":null},{"size":"크라운판","price":null,"unit":null},{"size":"4*6판","price":null,"unit":null},{"size":"신국판(변형)","price":null,"unit":null}]},{"label":"100하이플러스","note":"","rows":[{"size":"4*6배(변형)판","price":null,"unit":null},{"size":"국배(변형)판","price":null,"unit":null},{"size":"크라운판","price":null,"unit":null},{"size":"4*6판","price":null,"unit":null},{"size":"신국판(변형)","price":null,"unit":null}]},{"label":"120하이플러스","note":"","rows":[{"size":"4*6배(변형)판","price":null,"unit":null},{"size":"국배(변형)판","price":null,"unit":null},{"size":"크라운판","price":null,"unit":null},{"size":"4*6판","price":null,"unit":null},{"size":"신국판(변형)","price":null,"unit":null}]},{"label":"80뉴클래식 / (백색/미색)","note":"","rows":[{"size":"4*6배(변형)판","price":null,"unit":null},{"size":"국배(변형)판","price":null,"unit":null},{"size":"크라운판","price":null,"unit":null},{"size":"4*6판","price":null,"unit":null},{"size":"신국판(변형)","price":null,"unit":null}]},{"label":"100뉴클래식 / (백색/미색)","note":"","rows":[{"size":"4*6배(변형)판","price":null,"unit":null},{"size":"국배(변형)판","price":null,"unit":null},{"size":"크라운판","price":null,"unit":null},{"size":"4*6판","price":null,"unit":null},{"size":"신국판(변형)","price":null,"unit":null}]}],"print":[{"size":"4*6배(변형)판","rows":[{"do":1,"qty":1000,"so":1.0588,"in":0.7563,"fs":"(7000/8/1000)*1.1*1.1","fi":"(5000/500/16)*1.1*1.1"},{"do":1,"qty":1500,"so":0.7058,"in":0.6655,"fs":"(7000/8/1500)*1.1*1.1","fi":"(4400/500/16)*1.1*1.1"},{"do":1,"qty":2000,"so":0.5294,"in":0.5294,"fs":"(7000/8/2000)*1.1*1.1","fi":"(3500/500/16)*1.1*1.1"},{"do":1,"qty":3000,"so":0.3529,"in":0.4084,"fs":"(7000/8/3000)*1.1*1.1","fi":"(2700/500/16)*1.1*1.1"},{"do":1,"qty":5000,"so":0.2118,"in":0.363,"fs":"(7000/8/5000)*1.1*1.1","fi":"(2400/500/16)*1.1*1.1"},{"do":2,"qty":1000,"so":2.1175,"in":1.5125,"fs":"(7000/8/1000)*2*1.1*1.1","fi":"(5000/500/16)*2*1.1*1.1"},{"do":2,"qty":1500,"so":1.4117,"in":1.331,"fs":"(7000/8/1500)*2*1.1*1.1","fi":"(4400/500/16)*2*1.1*1.1"},{"do":2,"qty":2000,"so":1.0588,"in":1.0588,"fs":"(7000/8/2000)*2*1.1*1.1","fi":"(3500/500/16)*2*1.1*1.1"},{"do":2,"qty":3000,"so":0.7058,"in":0.8168,"fs":"(7000/8/3000)*2*1.1*1.1","fi":"(2700/500/16)*2*1.1*1.1"},{"do":2,"qty":5000,"so":0.4235,"in":0.726,"fs":"(7000/8/5000)*2*1.1*1.1","fi":"(2400/500/16)*2*1.1*1.1"},{"do":4,"qty":1000,"so":4.235,"in":3.025,"fs":"(7000/8/1000)*4*1.1*1.1","fi":"(5000/500/16)*4*1.1*1.1"},{"do":4,"qty":1500,"so":2.8233,"in":2.662,"fs":"(7000/8/1500)*4*1.1*1.1","fi":"(4400/500/16)*4*1.1*1.1"},{"do":4,"qty":2000,"so":2.1175,"in":2.1175,"fs":"(7000/8/2000)*4*1.1*1.1","fi":"(3500/500/16)*4*1.1*1.1"},{"do":4,"qty":3000,"so":1.4117,"in":1.6335,"fs":"(7000/8/3000)*4*1.1*1.1","fi":"(2700/500/16)*4*1.1*1.1"},{"do":4,"qty":5000,"so":0.847,"in":1.452,"fs":"(7000/8/5000)*4*1.1*1.1","fi":"(2400/500/16)*4*1.1*1.1"}]},{"size":"국배(변형)판","rows":[{"do":1,"qty":1000,"so":1.0588,"in":1.21,"fs":"(7000/8/1000)*1.1*1.1","fi":"(4000/500/8)*1.1*1.1"},{"do":1,"qty":1500,"so":0.7058,"in":1.0588,"fs":"(7000/8/1500)*1.1*1.1","fi":"(3500/500/8)*1.1*1.1"},{"do":1,"qty":2000,"so":0.5294,"in":0.847,"fs":"(7000/8/2000)*1.1*1.1","fi":"(2800/500/8)*1.1*1.1"},{"do":1,"qty":3000,"so":0.3529,"in":0.6957,"fs":"(7000/8/3000)*1.1*1.1","fi":"(2300/500/8)*1.1*1.1"},{"do":1,"qty":5000,"so":0.2118,"in":0.5445,"fs":"(7000/8/5000)*1.1*1.1","fi":"(1800/500/8)*1.1*1.1"},{"do":2,"qty":1000,"so":2.1175,"in":2.42,"fs":"(7000/8/1000)*2*1.1*1.1","fi":"(4000/500/8)*2*1.1*1.1"},{"do":2,"qty":1500,"so":1.4117,"in":2.1175,"fs":"(7000/8/1500)*2*1.1*1.1","fi":"(3500/500/8)*2*1.1*1.1"},{"do":2,"qty":2000,"so":1.0588,"in":1.694,"fs":"(7000/8/2000)*2*1.1*1.1","fi":"(2800/500/8)*2*1.1*1.1"},{"do":2,"qty":3000,"so":0.7058,"in":1.3915,"fs":"(7000/8/3000)*2*1.1*1.1","fi":"(2300/500/8)*2*1.1*1.1"},{"do":2,"qty":5000,"so":0.4235,"in":1.089,"fs":"(7000/8/5000)*2*1.1*1.1","fi":"(1800/500/8)*2*1.1*1.1"},{"do":4,"qty":1000,"so":4.235,"in":4.84,"fs":"(7000/8/1000)*4*1.1*1.1","fi":"(4000/500/8)*4*1.1*1.1"},{"do":4,"qty":1500,"so":2.8233,"in":4.235,"fs":"(7000/8/1500)*4*1.1*1.1","fi":"(3500/500/8)*4*1.1*1.1"},{"do":4,"qty":2000,"so":2.1175,"in":3.388,"fs":"(7000/8/2000)*4*1.1*1.1","fi":"(2800/500/8)*4*1.1*1.1"},{"do":4,"qty":3000,"so":1.4117,"in":2.783,"fs":"(7000/8/3000)*4*1.1*1.1","fi":"(2300/500/8)*4*1.1*1.1"},{"do":4,"qty":5000,"so":0.847,"in":2.178,"fs":"(7000/8/5000)*4*1.1*1.1","fi":"(1800/500/8)*4*1.1*1.1"}]},{"size":"크라운판","rows":[{"do":1,"qty":1000,"so":0.5294,"in":0.6806,"fs":"(7000/16/1000)*1.1*1.1","fi":"(4500/500/16)*1.1*1.1"},{"do":1,"qty":1500,"so":0.3529,"in":0.605,"fs":"(7000/16/1500)*1.1*1.1","fi":"(4000/500/16)*1.1*1.1"},{"do":1,"qty":2000,"so":0.2647,"in":0.484,"fs":"(7000/16/2000)*1.1*1.1","fi":"(3200/500/16)*1.1*1.1"},{"do":1,"qty":3000,"so":0.1765,"in":0.3781,"fs":"(7000/16/3000)*1.1*1.1","fi":"(2500/500/16)*1.1*1.1"},{"do":1,"qty":5000,"so":0.1059,"in":0.3176,"fs":"(7000/16/5000)*1.1*1.1","fi":"(2100/500/16)*1.1*1.1"},{"do":2,"qty":1000,"so":1.0588,"in":1.3613,"fs":"(7000/16/1000)*2*1.1*1.1","fi":"(4500/500/16)*2*1.1*1.1"},{"do":2,"qty":1500,"so":0.7058,"in":1.21,"fs":"(7000/16/1500)*2*1.1*1.1","fi":"(4000/500/16)*2*1.1*1.1"},{"do":2,"qty":2000,"so":0.5294,"in":0.968,"fs":"(7000/16/2000)*2*1.1*1.1","fi":"(3200/500/16)*2*1.1*1.1"},{"do":2,"qty":3000,"so":0.3529,"in":0.7563,"fs":"(7000/16/3000)*2*1.1*1.1","fi":"(2500/500/16)*2*1.1*1.1"},{"do":2,"qty":5000,"so":0.2118,"in":0.6353,"fs":"(7000/16/5000)*2*1.1*1.1","fi":"(2100/500/16)*2*1.1*1.1"},{"do":4,"qty":1000,"so":2.1175,"in":2.7225,"fs":"(7000/16/1000)*4*1.1*1.1","fi":"(4500/500/16)*4*1.1*1.1"},{"do":4,"qty":1500,"so":1.4117,"in":2.42,"fs":"(7000/16/1500)*4*1.1*1.1","fi":"(4000/500/16)*4*1.1*1.1"},{"do":4,"qty":2000,"so":1.0588,"in":1.936,"fs":"(7000/16/2000)*4*1.1*1.1","fi":"(3200/500/16)*4*1.1*1.1"},{"do":4,"qty":3000,"so":0.7058,"in":1.5125,"fs":"(7000/16/3000)*4*1.1*1.1","fi":"(2500/500/16)*4*1.1*1.1"},{"do":4,"qty":5000,"so":0.4235,"in":1.2705,"fs":"(7000/16/5000)*4*1.1*1.1","fi":"(2100/500/16)*4*1.1*1.1"}]},{"size":"4*6판","rows":[{"do":1,"qty":1000,"so":0.5294,"in":0.3781,"fs":"(7000/16/1000)*1.1*1.1","fi":"(5000/500/32)*1.1*1.1"},{"do":1,"qty":1500,"so":0.3529,"in":0.3328,"fs":"(7000/16/1500)*1.1*1.1","fi":"(4400/500/32)*1.1*1.1"},{"do":1,"qty":2000,"so":0.2647,"in":0.2647,"fs":"(7000/16/2000)*1.1*1.1","fi":"(3500/500/32)*1.1*1.1"},{"do":1,"qty":3000,"so":0.1765,"in":0.2042,"fs":"(7000/16/3000)*1.1*1.1","fi":"(2700/500/32)*1.1*1.1"},{"do":1,"qty":5000,"so":0.1059,"in":0.1815,"fs":"(7000/16/5000)*1.1*1.1","fi":"(2400/500/32)*1.1*1.1"},{"do":2,"qty":1000,"so":1.0588,"in":0.7563,"fs":"(7000/16/1000)*2*1.1*1.1","fi":"(5000/500/32)*2*1.1*1.1"},{"do":2,"qty":1500,"so":0.7058,"in":0.6655,"fs":"(7000/16/1500)*2*1.1*1.1","fi":"(4400/500/32)*2*1.1*1.1"},{"do":2,"qty":2000,"so":0.5294,"in":0.5294,"fs":"(7000/16/2000)*2*1.1*1.1","fi":"(3500/500/32)*2*1.1*1.1"},{"do":2,"qty":3000,"so":0.3529,"in":0.4084,"fs":"(7000/16/3000)*2*1.1*1.1","fi":"(2700/500/32)*2*1.1*1.1"},{"do":2,"qty":5000,"so":0.2118,"in":0.363,"fs":"(7000/16/5000)*2*1.1*1.1","fi":"(2400/500/32)*2*1.1*1.1"},{"do":4,"qty":1000,"so":2.1175,"in":1.5125,"fs":"(7000/16/1000)*4*1.1*1.1","fi":"(5000/500/32)*4*1.1*1.1"},{"do":4,"qty":1500,"so":1.4117,"in":1.331,"fs":"(7000/16/1500)*4*1.1*1.1","fi":"(4400/500/32)*4*1.1*1.1"},{"do":4,"qty":2000,"so":1.0588,"in":1.0588,"fs":"(7000/16/2000)*4*1.1*1.1","fi":"(3500/500/32)*4*1.1*1.1"},{"do":4,"qty":3000,"so":0.7058,"in":0.8168,"fs":"(7000/16/3000)*4*1.1*1.1","fi":"(2700/500/32)*4*1.1*1.1"},{"do":4,"qty":5000,"so":0.4235,"in":0.726,"fs":"(7000/16/5000)*4*1.1*1.1","fi":"(2400/500/32)*4*1.1*1.1"}]},{"size":"신국판(변형)","rows":[{"do":1,"qty":1000,"so":0.5294,"in":0.605,"fs":"(7000/16/1000)*1.1*1.1","fi":"(4000/500/16)*1.1*1.1"},{"do":1,"qty":1500,"so":0.3529,"in":0.5294,"fs":"(7000/16/1500)*1.1*1.1","fi":"(3500/500/16)*1.1*1.1"},{"do":1,"qty":2000,"so":0.2647,"in":0.4235,"fs":"(7000/16/2000)*1.1*1.1","fi":"(2800/500/16)*1.1*1.1"},{"do":1,"qty":3000,"so":0.1765,"in":0.3479,"fs":"(7000/16/3000)*1.1*1.1","fi":"(2300/500/16)*1.1*1.1"},{"do":1,"qty":5000,"so":0.1059,"in":0.2723,"fs":"(7000/16/5000)*1.1*1.1","fi":"(1800/500/16)*1.1*1.1"},{"do":2,"qty":1000,"so":1.0588,"in":1.21,"fs":"(7000/16/1000)*2*1.1*1.1","fi":"(4000/500/16)*2*1.1*1.1"},{"do":2,"qty":1500,"so":0.7058,"in":1.0588,"fs":"(7000/16/1500)*2*1.1*1.1","fi":"(3500/500/16)*2*1.1*1.1"},{"do":2,"qty":2000,"so":0.5294,"in":0.847,"fs":"(7000/16/2000)*2*1.1*1.1","fi":"(2800/500/16)*2*1.1*1.1"},{"do":2,"qty":3000,"so":0.3529,"in":0.6957,"fs":"(7000/16/3000)*2*1.1*1.1","fi":"(2300/500/16)*2*1.1*1.1"},{"do":2,"qty":5000,"so":0.2118,"in":0.5445,"fs":"(7000/16/5000)*2*1.1*1.1","fi":"(1800/500/16)*2*1.1*1.1"},{"do":4,"qty":1000,"so":2.1175,"in":2.42,"fs":"(7000/16/1000)*4*1.1*1.1","fi":"(4000/500/16)*4*1.1*1.1"},{"do":4,"qty":1500,"so":1.4117,"in":2.1175,"fs":"(7000/16/1500)*4*1.1*1.1","fi":"(3500/500/16)*4*1.1*1.1"},{"do":4,"qty":2000,"so":1.0588,"in":1.694,"fs":"(7000/16/2000)*4*1.1*1.1","fi":"(2800/500/16)*4*1.1*1.1"},{"do":4,"qty":3000,"so":0.7058,"in":1.3915,"fs":"(7000/16/3000)*4*1.1*1.1","fi":"(2300/500/16)*4*1.1*1.1"},{"do":4,"qty":5000,"so":0.4235,"in":1.089,"fs":"(7000/16/5000)*4*1.1*1.1","fi":"(1800/500/16)*4*1.1*1.1"}]},{"size":"300*360 (스케치북 판형)","rows":[{"do":1,"qty":2000,"so":1.0588,"in":1.771,"fs":"(7000/4/2000)*1.1*1.1","fi":"(2800/500/4)*1.15*1.1"},{"do":1,"qty":3000,"so":0.7058,"in":1.4547,"fs":"(7000/4/3000)*1.1*1.1","fi":"(2300/500/4)*1.15*1.1"},{"do":2,"qty":2000,"so":2.1175,"in":3.542,"fs":"(7000/4/2000)*2*1.1*1.1","fi":"(2800/500/4)*2*1.15*1.1"},{"do":2,"qty":3000,"so":1.4117,"in":2.9095,"fs":"(7000/4/3000)*2*1.1*1.1","fi":"(2300/500/4)*2*1.15*1.1"},{"do":4,"qty":2000,"so":4.235,"in":7.084,"fs":"(7000/4/2000)*4*1.1*1.1","fi":"(2800/500/4)*4*1.15*1.1"},{"do":4,"qty":3000,"so":2.8233,"in":5.819,"fs":"(7000/4/3000)*4*1.1*1.1","fi":"(2300/500/4)*4*1.15*1.1"}]}],"post":[{"g":"표지 라미네이팅","items":[{"n":"유광","p":null},{"n":"무광","p":null},{"n":"엠보(모래)","p":null},{"n":"이지스킨","p":null}]},{"g":"표지 후가공","items":[{"n":"부분유광(누름박)","p":null},{"n":"에폭시(실크UV)","p":null},{"n":"특수 에폭시(먹, 펄, 형광)","p":null},{"n":"부분UV","p":null},{"n":"박(금,은,먹,일반색) 50%이하","p":null},{"n":"박(금,은,먹,일반색) 50%이상","p":null},{"n":"박(홀로그램,투명) 50%이하","p":null},{"n":"박(홀로그램,투명) 50%이상","p":null},{"n":"형압","p":null}]},{"g":"제본 및 기타 작업","items":[{"n":"표지 날개 (4*6배판 이하)","p":null},{"n":"표지 날개 (국배변형판 이상)","p":null},{"n":"띠지","p":null},{"n":"카바","p":null},{"n":"면지(인쇄 면지)","p":null},{"n":"면지(색지)","p":null},{"n":"본문 450p 이상 - 합본대","p":null},{"n":"본문 930p 이상 - 합본대","p":null},{"n":"귀돌림","p":null},{"n":"삽지 삽입","p":null},{"n":"래핑","p":null}]},{"g":"무선제본","items":[{"n":"초풀제본","p":null}]},{"g":"트윈링(필수)","items":[{"n":"스프링 및 가공","p":null}]},{"g":"양장(필수)","items":[{"n":"합지 및 부대비용","p":null}]}]}</script>
 <script>
 {
@@ -624,15 +639,33 @@ document.addEventListener('click',e=>{
  else if(d.dels){if(b.dataset.armed){delete OV.sizes[d.dels];save('sizes/'+d.dels,null);rerender()}else{b.dataset.armed='1';b.textContent='정말 삭제';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='삭제'}},3000)}}
 });
 
-grid();rerender();
+/* ===== 화면 전환 · 맨 위로 ===== */
+function route(){
+ const adm=location.hash==='#admin';
+ document.body.classList.toggle('adm',adm);
+ if(adm){window.scrollTo(0,0);renderAdmin()}
+ else if(location.hash==='#main')window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+const tt=$('toTop');
+const onScroll=()=>tt.classList.toggle('show',window.scrollY>500);
+window.addEventListener('scroll',onScroll,{passive:true});
+tt.addEventListener('click',()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:rm?'auto':'smooth'});if(location.hash&&location.hash!=='#admin')history.replaceState(null,'',location.pathname+location.search)});
+
+grid();rerender();route();onScroll();
 
 /* ===== 저장소 연결 ===== */
+function noStore(){
+ const e=$('ast');e.className='status bad';
+ e.innerHTML='이 화면에서는 저장소를 쓸 수 없어 기본값만 보입니다. <a href="https://claude.ai/artifact/6iT1qpZnmKNeG3ug9RPjnq">claude.ai에서 열기</a> (로그인 필요)';
+ renderAdmin();
+}
 (async()=>{
- const use=window.claude?.use;
- if(!use){stat('저장소 없음: 기본값으로 보는 중 (수정 불가)','bad');renderAdmin();return}
- const [d,u]=await Promise.all([use('db').catch(()=>null),use('user').catch(()=>null)]);
+ const ready=await new Promise(res=>{let t=0;const f=()=>{if(window.claude&&typeof window.claude.use==='function')return res(true);if((t+=150)>=12000)return res(false);setTimeout(f,150)};f()});
+ if(!ready){noStore();return}
+ const [d,u]=await Promise.all([window.claude.use('db').catch(()=>null),window.claude.use('user').catch(()=>null)]);
  db=d;
- if(!db){stat('저장소에 연결되지 않았습니다 (로그인 필요). 기본값으로 보는 중','bad');renderAdmin();return}
+ if(!db){noStore();return}
  try{canEdit=u?await u.canEdit():null}catch(e){canEdit=null}
  let pending=3;const seen={};const timer=setTimeout(()=>{if(pending>0)stat('저장된 값을 아직 불러오지 못했습니다. 기본값으로 보는 중','bad')},10000);
  const sub=(col)=>db.collection(col).onSnapshot(s=>{
