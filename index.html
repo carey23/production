@@ -27,7 +27,7 @@ h2{font-size:clamp(24px,3vw,32px)}
 button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--c);outline-offset:2px}
 .tag{display:inline-block;font-size:12px;line-height:1;padding:3px 6px;border-radius:3px;vertical-align:1px;white-space:nowrap;font-weight:600}
-.t-s{background:var(--k);color:var(--bg)}.t-p{background:var(--c);color:#fff}.t-e{border:1.5px solid var(--m);color:var(--m);padding:2px 5px}.t-a{background:var(--y);color:#16161a}.t-g{background:var(--c);color:#fff}.t-k{border:1.5px solid var(--c);color:var(--c);padding:2px 5px}
+.t-s{background:var(--k);color:var(--bg)}.t-p{background:var(--c);color:#fff}.t-e{border:1.5px solid var(--m);color:var(--m);padding:2px 5px}.t-a{background:var(--y);color:#16161a}.t-g{background:var(--c);color:#fff}.t-m{border:1.5px solid var(--ink);color:var(--ink);padding:2px 5px}.t-k{border:1.5px solid var(--c);color:var(--c);padding:2px 5px}
 .blank{display:inline-block;padding:1px 8px;background:var(--empty);color:var(--mute);font-size:13px;border-radius:3px;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -49,6 +49,8 @@ button,select,input{font:inherit;color:inherit}
 nav.jump{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
 nav.jump a{padding:8px 14px;border:1px solid var(--rule);border-radius:999px;color:inherit;text-decoration:none;font-size:15px;min-height:40px;display:inline-flex;align-items:center}
 nav.jump a:hover{border-color:var(--ink)}
+nav.jump a.lime{background:#b6ec5c;border-color:#7cc22a;color:#16161a;font-weight:600}
+nav.jump a.lime:hover{border-color:#16161a}
 .hbar{display:flex;justify-content:flex-end;margin-bottom:6px}
 .admbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;background:var(--y);color:#16161a;border:2px solid #16161a;border-radius:6px;font-weight:700;font-size:15px;text-decoration:none}
 .admbtn:hover{background:#16161a;color:var(--y)}
@@ -66,7 +68,7 @@ body:not(.adm) #admin{display:none}
   <div class="top">
    <div>
     <h1>예문출판그룹 제작단가표</h1>
-    <nav class="jump"><a href="#calc">권당 견적</a><a href="#bep">손익분기</a><a href="#paper">1. 용지대</a><a href="#print">2. 인쇄대·제본대</a><a href="#post">3. 후가공</a><a href="#pub">공공 기준표</a></nav>
+    <nav class="jump"><a href="#calc">권당 견적</a><a href="#bep" class="lime">손익분기</a><a href="#paper">1. 용지대</a><a href="#print">2. 인쇄대·제본대</a><a href="#post">3. 후가공</a><a href="#pub">공공 기준표</a></nav>
    </div>
    <div class="fill" id="fill"></div>
   </div>
@@ -250,7 +252,7 @@ select,input[type=number],input[type=text]{width:100%;min-height:46px;font-size:
 
 <section class="band sec" id="print">
  <div class="wrap">
-  <div class="sech"><h2>2. 인쇄대 / 제본대 <small>페이지당, 원</small></h2><div class="legend"><span class="tag t-s">시트</span>소부·인쇄 수식 <span class="tag t-g">공공요금</span>제책료</div></div>
+  <div class="sech"><h2>2. 인쇄대 / 제본대 <small>페이지당, 원</small></h2><div class="legend"><span class="tag t-s">시트</span>소부·인쇄 수식 <span class="tag t-g">공공요금</span>제책료 <span class="tag t-m">시중가</span>트윈링·PUR</div></div>
   <ul class="rules">
    <li>인쇄대 = 소부 + 인쇄 (시트의 비어 있던 ‘인쇄대’ 열을 두 값의 합으로 채움)</li>
    <li>제본비: 275,000원 미만일 땐 기본단가 275,000원 적용</li>
@@ -262,7 +264,7 @@ select,input[type=number],input[type=text]{width:100%;min-height:46px;font-size:
   <p class="note">굵은 숫자가 인쇄대(소부+인쇄), 아래는 소부 / 인쇄. 마우스를 올리면 시트 수식이 보입니다.</p>
   <p class="h3">제본대 (면당, 판형별)</p>
   <div class="scroll"><table class="grid" id="bindGrid"></table></div>
-  <p class="note">공공요금표에는 무사무선철·반양장·양장만 있습니다. PUR·누드제본·중철은 ‘시중가격’으로 정해져 있어 비워 두었고, 관리자 대시보드에서 입력할 수 있습니다. 본문 100g 이상이거나 60g 이하이면 30% 가산됩니다.</p>
+  <p class="note">무선(무사무선철)·반양장·양장은 공공요금, 본문 100g 이상이거나 60g 이하이면 30% 가산. 공공요금표가 ‘시중가격’으로 둔 방식은 이렇게 정했습니다. 트윈링: 복사·제본업체 와이어제본 권당 가격(200p 이하 2,000원, 초과 3,000원, 소량 기준이라 대량은 더 낮을 수 있음). PUR: 무선 단가 × 2.5(업계에서 무선의 2~3배로 봄). 누드제본(누드사철): 실 사철 + 접착 구조가 같은 반양장 단가 준용(추정). 무선과 트윈링은 별개 방식으로 나눴습니다.</p>
  </div>
 </section>
 
@@ -346,6 +348,7 @@ footer ul{margin:6px 0 0;padding-left:18px}
   <li>대한인쇄정보산업협동조합연합회 「인쇄물 적정가격 요금표」, 2023.10.01 시행: 인쇄판대·인쇄료·제책료·표지 가공비·손지율</li>
   <li>한국교육과정평가원 「인쇄물 기준요금」, 2025.4: 용지대 산식, 국전 69.4% 환산</li>
   <li>한국생산기술연구원 「인쇄기준요금」, 2026.3.1 시행: 일반관리비 8%·이윤 15% 기준</li>
+  <li>제본 시중가: 지카피(gcopy.co.kr) 와이어제본 권당 가격, 여기에뉴스 2023 PUR 제본 기사(무선 대비 2~3배)</li>
   <li>제지사 용지 고시가 (한영인쇄몰 게시 자료, 날짜 미확인): 모조·뉴플러스·클라우드·마카롱·아트·스노우 연당 가격</li>
  </ul>
  관리자 입력값은 이 페이지의 저장소에 보관되며 Google 시트에는 반영되지 않습니다. 2026-12-07 반영.</div></footer>
@@ -364,7 +367,7 @@ const f2=n=>n.toFixed(2);
 const num=v=>typeof v==='number'&&isFinite(v)?v:null;
 const parse=s=>{s=String(s).replace(/[,\s원%]/g,'');if(s==='')return null;const v=parseFloat(s);return isFinite(v)?v:NaN};
 const BLANK='<span class="blank">미입력</span>';
-const TAG={s:'<span class="tag t-s">시트</span>',g:'<span class="tag t-g">공공요금</span>',k:'<span class="tag t-k">고시가</span>',e:'<span class="tag t-e">추정</span>',a:'<span class="tag t-a">관리자</span>'};
+const TAG={m:'<span class="tag t-m">시중가</span>',s:'<span class="tag t-s">시트</span>',g:'<span class="tag t-g">공공요금</span>',k:'<span class="tag t-k">고시가</span>',e:'<span class="tag t-e">추정</span>',a:'<span class="tag t-a">관리자</span>'};
 const DOC={1:'var(--k)',2:'var(--c)',4:'var(--m)'};
 const lab=s=>s.replace(/ \/ \(/g,' (');
 const gram=l=>{const m=String(l).match(/^(\d+)/);return m?+m[1]:null};
@@ -401,7 +404,15 @@ const PAPER_DEF=[
  {r:73550,t:'e',src:'뉴플러스 80g 고시가 준용'},
  {r:91140,t:'e',src:'뉴플러스 100g 고시가 준용'}
 ];
-const BIND=[{n:'무선 트윈링',pub:0,min:100,pubn:'무사무선철'},{n:'PUR',pub:null,min:100},{n:'반양장 (사철무선)',pub:1,min:100,pubn:'반양장'},{n:'누드제본',pub:null,min:100},{n:'양장 (아지노)',pub:2,min:200,pubn:'양장'},{n:'양장 (사철)',pub:2,min:200,pubn:'양장'}];
+/* 제본: 무선·반양장·양장은 공공요금(면당). 트윈링(권당)·PUR·누드는 시중가 기반 */
+const BIND=[
+ {k:'mu',n:'무선',pub:0,min:100},
+ {k:'tw',n:'트윈링',book:[[200,2000],[Infinity,3000]],min:0,src:'복사·제본업체 와이어제본 권당 가격(200p 이하 2,000원, 초과 3,000원)'},
+ {k:'pur',n:'PUR',mult:2.5,min:100,src:'무선 단가 × 2.5 (업계: 무선의 2~3배)'},
+ {k:'ban',n:'반양장 (사철무선)',pub:1,min:100},
+ {k:'nude',n:'누드제본 (누드사철)',alt:1,min:100,src:'사철+접착 구조가 같은 반양장 단가 준용'},
+ {k:'aji',n:'양장 (아지노)',pub:2,min:200},
+ {k:'sach',n:'양장 (사철)',pub:2,min:200}];
 const POSTPUB={'유광':[60820,47000,'유광 라미네이팅'],'무광':[78550,64000,'무광 라미네이팅'],'엠보(모래)':[100000,80000,'엠보 코팅'],'부분UV':[42980,34000,'부분 UV 코팅']};
 const POSTMKT=['에폭시(실크UV)','특수 에폭시(먹, 펄, 형광)','박(금,은,먹,일반색) 50%이하','박(금,은,먹,일반색) 50%이상','박(홀로그램,투명) 50%이하','박(홀로그램,투명) 50%이상','표지 날개 (4*6배판 이하)','표지 날개 (국배변형판 이상)'];
 
@@ -430,7 +441,12 @@ function rOf(p,b){
  if(p.r46==null&&p.def&&p.def.k)return{v:p.def.k,t:'k'};
  return r46?{v:r46.v*KUK,t:r46.t==='a'?'a':'e'}:null;
 }
-const bindP=(S,i)=>{const a=pv('bind-'+S.id+'-'+i);if(a!=null)return{v:a,t:'a'};const j=BIND[i].pub;return j!=null?{v:S.bind[j],t:'g'}:null};
+const bindP=(S,i,p)=>{const B=BIND[i];if(!B)return null;const unit=B.book?'권':'면';const a=pv('bind-'+S.id+'-'+B.k);if(a!=null)return{v:a,t:'a',unit};
+ if(B.pub!=null)return{v:S.bind[B.pub],t:'g',unit};
+ if(B.book){const tr=p==null?B.book[0]:B.book.find(x=>p<=x[0]);return{v:tr[1],t:'m',unit,tiers:p==null}}
+ if(B.mult)return{v:+(S.bind[0]*B.mult).toFixed(2),t:'m',unit};
+ if(B.alt!=null)return{v:S.bind[B.alt],t:'e',unit};return null};
+const bindTxt=(P,B)=>P.unit==='권'&&P.tiers&&!P.t.startsWith('a')?'2,000~3,000원/권':P.unit==='권'?n0(P.v)+'원/권':P.v+'원/면';
 const postItems=()=>D.post.flatMap((g,gi)=>g.items.map((it,ii)=>({k:'post-'+gi+'-'+ii,g:g.g,n:it.n,v:pv('post-'+gi+'-'+ii),pub:POSTPUB[it.n]||null,mkt:POSTMKT.includes(it.n)})));
 
 /* ===== 표 렌더 ===== */
@@ -449,7 +465,7 @@ function renderTables(){
   if(i.v!=null){bump('a');return '<li><span>'+esc(i.n)+'</span><span><b class="num">'+won(i.v)+'</b> '+TAG.a+'</span></li>'}
   if(i.pub){bump('g');return '<li><span>'+esc(i.n)+' <small style="color:var(--mute)">'+i.pub[2]+'</small></span><span><span class="num">연 '+n0(i.pub[0])+' / 국 '+n0(i.pub[1])+'</span> '+TAG.g+'</span></li>'}
   bump();return '<li><span>'+esc(i.n)+'</span>'+(i.mkt?'<span class="blank">시중가격</span>':BLANK)+'</li>'}).join('')+'</ul></div>').join('');
- $('bindGrid').innerHTML='<thead><tr><th>판형</th>'+BIND.map(b=>'<th>'+b.n+'</th>').join('')+'</tr></thead><tbody>'+SZ.map(S=>'<tr><td>'+esc(S.n)+(S.custom?' '+TAG.a:'')+'</td>'+BIND.map((b,i)=>{const P=bindP(S,i);bump(P?P.t:null);return '<td>'+(P?'<b class="num">'+P.v+'</b>'+TAG[P.t]:BLANK)+'</td>'}).join('')+'</tr>').join('')+'</tbody>';
+ $('bindGrid').innerHTML='<thead><tr><th>판형</th>'+BIND.map(b=>'<th>'+b.n+'</th>').join('')+'</tr></thead><tbody>'+SZ.map(S=>'<tr><td>'+esc(S.n)+(S.custom?' '+TAG.a:'')+'</td>'+BIND.map((b,i)=>{const P=bindP(S,i);bump(P?(P.t==='m'?'e':P.t):null);return '<td>'+(P?'<b class="num">'+(P.unit==='권'?(P.t==='a'?n0(P.v):'2,000~3,000')+'<small style="font-weight:400"> /권</small>':P.v)+'</b>'+TAG[P.t]:BLANK)+'</td>'}).join('')+'</tr>').join('')+'</tbody>';
  cnt.s+=D.print.reduce((a,g)=>a+g.rows.length,0)*3;
  const T=cnt.s+cnt.g+cnt.a+cnt.e+cnt.b,pc=v=>(v/T*100).toFixed(2)+'%';
  $('fill').innerHTML='<b>단가 칸 '+T.toLocaleString()+'개 중 '+(T-cnt.b).toLocaleString()+'개 채움 ('+Math.round((T-cnt.b)/T*100)+'%)</b><div class="meter"><span style="width:'+pc(cnt.s)+'"></span><span style="width:'+pc(cnt.g)+'"></span><span style="width:'+pc(cnt.a)+'"></span><span style="width:'+pc(cnt.e)+'"></span></div><small><span>'+TAG.s+' '+cnt.s+'</span><span>'+TAG.g+'·'+TAG.k+' '+cnt.g+'</span><span>'+TAG.a+' '+cnt.a+'</span><span>'+TAG.e+' '+cnt.e+'</span><span>'+BLANK+' '+cnt.b+'</span></small>';
@@ -471,7 +487,7 @@ function grid(){
 
 /* ===== 견적기 ===== */
 const MODES=[{k:'pub',n:'공공 인쇄요금'},{k:'sheet',n:'현행 시트 (소부+인쇄)'}];
-const st=Object.assign({mode:'pub',sz:'46b',pap:'p3',do:1,qty:1000,pg:320,bd:0,posts:[],cov:0,oh:false,vat:true},tryLS('rate-est3',{}));
+const st=Object.assign({mode:'pub',sz:'46b',pap:'p3',do:1,qty:1000,pg:320,bd:0,posts:[],cov:0,oh:false,vat:true},tryLS('rate-est4',{}));
 if(!Array.isArray(st.posts))st.posts=[];
 function calc(){
  const SZ=sizes(),S=SZ.find(s=>s.id===st.sz)||SZ[0],PA=papers(),P=PA.find(p=>p.id===st.pap)||PA[0],RT=rates();
@@ -493,11 +509,13 @@ function calc(){
  if(X){const w=WS[st.do][tier(WT,Q)],reams=q*(p/2)/((S.pp/2)*RSH),rp=X.v*RT.pap;
   out.push({n:'본문 용지대',v:reams*rp*(1+w/100),fx:q.toLocaleString()+'부 × '+(p/2)+' ÷ ('+(S.pp/2)+'절 × 500) = '+reams.toFixed(2)+'연 × '+n0(rp)+'원 × (1+'+w+'%)',t:X.t,mat:1})}
  else warn.push('이 지종은 연당 단가가 없어 용지대를 뺐습니다. 관리자 대시보드에서 입력하세요.');
- const BP=bindP(S,st.bd);
- if(BP){const bp=Math.max(p,BIND[st.bd].min),add=(P.g!=null&&(P.g>=100||P.g<=60))?0.3:0;
-  let b=BP.v*bp*Q*(1+add)*RT.pub,fx=BP.v+'원 × '+bp.toLocaleString()+'p × '+Q.toLocaleString()+'부'+(add?' × 1.3(본문 '+P.g+'g 가산)':'')+pubRate;
+ const BP=bindP(S,st.bd,p),BB=BIND[st.bd];
+ if(BP){let b,fx;
+  if(BP.unit==='권'){b=BP.v*q;fx=n0(BP.v)+'원/권 × '+q.toLocaleString()+'부'+(BP.t==='m'?' ('+(p<=200?'200p 이하':'200p 초과')+')':'');warn.push('트윈링 단가에 스프링이 포함돼 있어, 후가공의 ‘트윈링(필수) 스프링 및 가공’은 따로 더하지 마세요.')}
+  else{const bp=Math.max(p,BB.min),add=(P.g!=null&&(P.g>=100||P.g<=60))?0.3:0,pr=BP.t==='g'?RT.pub:1;
+   b=BP.v*bp*Q*(1+add)*pr;fx=BP.v+'원 × '+bp.toLocaleString()+'p × '+Q.toLocaleString()+'부'+(add?' × 1.3(본문 '+P.g+'g 가산)':'')+(BP.t==='g'?pubRate:'')}
   if(b<275000){fx+=' → 최소 275,000원 (시트 규칙)';b=275000}
-  out.push({n:'제본 ('+BIND[st.bd].n.split(' ')[0]+')',v:b,fx,t:BP.t,lab:1});
+  out.push({n:'제본 ('+BB.n.split(' ')[0]+')',v:b,fx,t:BP.t,lab:1});
  }else warn.push('선택한 제본 방식은 이 판형의 단가가 없어 제본비를 뺐습니다.');
  if(st.cov>0)out.push({n:'표지·기타',v:st.cov,fx:'직접 입력',t:'a',lab:1});
  const sel=postItems().filter(x=>x.v!=null&&st.posts.includes(x.k));
@@ -516,12 +534,12 @@ function renderCalc(){
  if(![1,2,4].includes(st.do))st.do=1;if(!MODES.some(m=>m.k===st.mode))st.mode='pub';
  const S=SZ.find(s=>s.id===st.sz);
  if(!bindP(S,st.bd)){const i=BIND.findIndex((b,j)=>bindP(S,j));st.bd=i<0?0:i}
- saveLS('rate-est3',st);
+ saveLS('rate-est4',st);
  $('mode').innerHTML=MODES.map(m=>'<button type="button" data-mode="'+m.k+'" aria-pressed="'+(m.k===st.mode)+'">'+m.n+'</button>').join('');
  $('do').innerHTML=[1,2,4].map(d=>'<button type="button" data-do="'+d+'" aria-pressed="'+(d===st.do)+'"><span class="dot" style="background:'+DOC[d]+'"></span>'+d+'도</button>').join('');
  $('sz').innerHTML=SZ.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.n)+'</option>').join('');$('sz').value=st.sz;
  $('pap').innerHTML=PA.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');$('pap').value=st.pap;
- $('bd').innerHTML=BIND.map((b,i)=>{const P=bindP(S,i);return P?'<option value="'+i+'">'+b.n+' · '+P.v+'원/면</option>':''}).join('');$('bd').value=st.bd;
+ $('bd').innerHTML=BIND.map((b,i)=>{const P=bindP(S,i);return P?'<option value="'+i+'">'+b.n+' · '+bindTxt(P,b)+'</option>':''}).join('');$('bd').value=st.bd;
  const avail=postItems().filter(x=>x.v!=null);
  $('posts').innerHTML=avail.length?avail.map(x=>'<button type="button" data-post="'+esc(x.k)+'" aria-pressed="'+st.posts.includes(x.k)+'">'+esc(x.n)+' '+won(x.v)+'</button>').join(''):'<span class="none">아직 없음. 관리자 대시보드 ‘후가공’ 탭에서 권당 단가를 넣으면 여기에 나타납니다.</span>';
  $('vat').checked=st.vat;$('oh').checked=st.oh;
@@ -575,7 +593,7 @@ function renderAdmin(){
   h='<p class="ahelp">기본 판형 5종 외에 판형을 더할 수 있습니다. 전지당 쪽수는 앞뒤 합계(4×6배판 32쪽), 판당면수는 2절 판 한 면에 앉는 쪽수입니다. 제책료·시트 인쇄단가는 참조 판형 값을 씁니다.</p><div class="scroll"><table class="atbl"><thead><tr><th>판형</th><th>전지</th><th>전지당 쪽수</th><th class="opt">판당면수</th><th class="opt">참조 판형</th><th></th></tr></thead><tbody>'+sizes().map(s=>'<tr><td>'+esc(s.n)+(s.custom?' '+TAG.a:'')+'</td><td>'+(s.base==='46'?'4×6전지':'국전지')+'</td><td class="num">'+s.pp+'쪽</td><td class="opt num">'+s.ppl+'쪽</td><td class="opt">'+(s.custom?esc((DEF_SIZES.find(d=>d.id===s.ref)||{}).n||''):'—')+'</td><td>'+(s.custom?'<button type="button" class="mini del" data-dels="'+esc(s.id)+'">삭제</button>':'<span class="blank">기본</span>')+'</td></tr>').join('')+'</tbody></table></div>'+
   '<form class="addf" id="addSize"><div><label for="ns-n">새 판형 이름</label><input type="text" id="ns-n" required placeholder="예: 국판 148×210"></div><div><label for="ns-b">전지</label><select id="ns-b"><option value="46">4×6전지</option><option value="kuk">국전지</option></select></div><div><label for="ns-pp">전지당 쪽수</label><input type="number" id="ns-pp" min="2" step="2" required placeholder="32"></div><div><label for="ns-d">판당면수 (2절)</label><input type="number" id="ns-d" min="1" placeholder="비우면 ÷4"></div><div><label for="ns-r">참조 판형</label><select id="ns-r">'+DEF_SIZES.map(d=>'<option value="'+d.id+'">'+d.n+'</option>').join('')+'</select></div><button class="mini add" type="submit">판형 추가</button></form>';
  }else if(atab==='bind'){
-  h='<p class="ahelp">면당 단가(원)입니다. 회색 글자는 공공요금 기본값이고, PUR·누드제본은 공공요금표에 없어(시중가격) 비어 있습니다.</p><div class="scroll"><table class="atbl"><thead><tr><th>판형</th>'+BIND.map(b=>'<th>'+b.n+'</th>').join('')+'</tr></thead><tbody>'+sizes().map(S=>'<tr><td>'+esc(S.n)+'</td>'+BIND.map((b,i)=>{const k='bind-'+S.id+'-'+i,d=b.pub!=null?S.bind[b.pub]:null;return '<td><input type="text" inputmode="decimal" id="a-'+esc(k)+'" data-pk="'+esc(k)+'" value="'+ph(pv(k))+'" placeholder="'+(d??'미입력')+'" style="min-width:5.5em"></td>'}).join('')+'</tr>').join('')+'</tbody></table></div>';
+  h='<p class="ahelp">무선·반양장·양장은 공공요금 면당 단가, 트윈링은 권당 단가(원), PUR·누드제본은 시중가 기반 추정입니다. 회색 글자가 지금 쓰는 기본값입니다.</p><div class="scroll"><table class="atbl"><thead><tr><th>판형</th>'+BIND.map(b=>'<th>'+b.n+(b.book?' (원/권)':'')+'</th>').join('')+'</tr></thead><tbody>'+sizes().map(S=>'<tr><td>'+esc(S.n)+'</td>'+BIND.map((b,i)=>{const k='bind-'+S.id+'-'+b.k,P=bindP({...S,id:'__'},i);return '<td><input type="text" inputmode="decimal" id="a-'+esc(k)+'" data-pk="'+esc(k)+'" value="'+ph(pv(k))+'" placeholder="'+(P?(b.book?'2000~3000':P.v):'미입력')+'" style="min-width:5.5em"></td>'}).join('')+'</tr>').join('')+'</tbody></table></div>';
  }else if(atab==='post'){
   h='<p class="ahelp">권당 단가(원)를 넣은 항목은 견적기 ‘후가공 추가’ 칩에 나타납니다. 회색 글자는 공공요금표의 연당 값(참고)입니다.</p><div class="agrid">'+postItems().map(x=>'<div class="arow"><label for="a-'+x.k+'">'+esc(x.n)+' <small style="color:var(--mute)">'+esc(x.g)+(x.pub?' · 연 '+n0(x.pub[0]):x.mkt?' · 시중가격':'')+'</small></label><input type="text" inputmode="numeric" id="a-'+x.k+'" data-pk="'+x.k+'" value="'+ph(x.v)+'" placeholder="권당 원"></div>').join('')+'</div>';
  }else{
